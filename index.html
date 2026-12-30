@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>leaflet-climbs: the climbs of a route on a Leaflet map</title>
+<meta name="description" content="Finds the climbs in a GPX track, colours them by gradient on a Leaflet map and shows a profile of each one. Open source, no server.">
+<link rel="canonical" href="https://bikingnetwork.github.io/leaflet-climbs/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="src/leaflet-climbs.css">
+<link rel="stylesheet" href="demo/demo.css">
+<script type="importmap">{"imports":{"leaflet":"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet-src.esm.js","leaflet-climbs":"./src/leaflet-climbs.js"}}</script>
+</head>
+<body>
+<header>
+<h1>leaflet-climbs</h1>
+<p>Give it a track. It finds the climbs, colours them by gradient and shows the profile of each one.</p>
+<div class="bar">
+<button type="button" data-route="sella-ronda" aria-pressed="true">Sella Ronda</button>
+<button type="button" data-route="mont-ventoux" aria-pressed="false">Mont Ventoux</button>
+<button type="button" data-route="alpe-dhuez" aria-pressed="false">Alpe d'Huez</button>
+<label class="end">Open your GPX<input id="file" type="file" accept=".gpx,.tcx"></label>
+</div>
+<p id="note" role="status"></p>
+</header>
+<div id="map"></div>
+<main>
+<h2>Use it</h2>
+<pre><code>import {Map} from 'leaflet';
+import {Climbs} from 'leaflet-climbs';
+
+const map = new Map('map');
+const climbs = new Climbs(gpxText);
+map.fitBounds(climbs.getBounds());
+climbs.addTo(map);</code></pre>
+<p>Move along the profile, or along the climb on the map: the mark moves on both and says how far the top is. Your file is read in the browser and is not sent anywhere.</p>
+<p>Options, events and the way climbs are found are on <a href="https://github.com/bikingnetwork/leaflet-climbs">GitHub</a>. MIT licence.</p>
+<footer>Made by <a href="https://biking.network">Biking Network</a>. Tracks: roads &copy; OpenStreetMap contributors (ODbL), heights Mapterhorn.</footer>
+</main>
+<script type="module" src="demo/demo.js"></script>
+</body>
+</html>

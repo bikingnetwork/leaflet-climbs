@@ -1,0 +1,51 @@
+{
+  "name": "leaflet-climbs",
+  "version": "1.0.0",
+  "description": "Finds the climbs in a GPX track, colours them by gradient on a Leaflet map and shows the profile of each one.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/leaflet-climbs.d.ts",
+      "default": "./src/leaflet-climbs.js"
+    },
+    "./style.css": "./src/leaflet-climbs.css",
+    "./dist/*": "./dist/*"
+  },
+  "types": "./src/leaflet-climbs.d.ts",
+  "files": [
+    "src",
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "leaflet",
+    "plugin",
+    "gpx",
+    "climb",
+    "elevation",
+    "gradient",
+    "cycling",
+    "hiking",
+    "openstreetmap"
+  ],
+  "author": "Biking Network (https://biking.network)",
+  "license": "MIT",
+  "homepage": "https://bikingnetwork.github.io/leaflet-climbs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bikingnetwork/leaflet-climbs.git"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build/build.js",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "peerDependencies": {
+    "leaflet": "^1.9.0 || ^2.0.0-beta.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}
